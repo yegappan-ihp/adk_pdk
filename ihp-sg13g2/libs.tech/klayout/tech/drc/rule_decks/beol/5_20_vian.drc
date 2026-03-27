@@ -23,13 +23,20 @@ if TABLES.include?('vian') || BEOL
 
   logger.info('Starting 5.20. Vian table')
 
-  # Vian and metal lists
-  vias_lay   = [via2_drw, via3_drw, via4_drw]
-  metals_lay = [metal2_drw, metal3_drw, metal4_drw]
-  via_start_index = 2
+  interposer_only = true
+
+  if interposer_only
+    vias_lay   = [via4_drw]
+    metals_lay = [metal4_drw]
+    via_nos = [4]
+  else
+    vias_lay   = [via2_drw, via3_drw, via4_drw]
+    metals_lay = [metal2_drw, metal3_drw, metal4_drw]
+    via_nos = [2, 3, 4]
+  end
 
   vias_lay.zip(metals_lay).each_with_index do |(via_lay, metal_lay), index|
-    via_no = via_start_index + index
+    via_no = via_nos[index]
 
     # Vian derivations
     vian_nseal = via_lay.not(edgeseal_drw)

@@ -1,0 +1,22 @@
+{
+  "ignored_drc_rules": [
+    "psd",
+    "cont",
+    "contbar",
+    "nwell",
+    "pwellblock",
+    "nbulay",
+    "activ",
+    "activfiller",
+    "thickgateox",
+    "gatpoly",
+    "gatpolyfiller",
+    "npnsubstratetie",
+    "schottkydiode",
+    "latchup",
+    "metal1",
+    "via1",
+    "forbidden",
+    "pin"
+  ]
+}

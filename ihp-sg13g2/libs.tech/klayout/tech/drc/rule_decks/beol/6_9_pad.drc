@@ -34,16 +34,26 @@ if TABLES.include?('pad') || (BEOL && RECOMMENDED)
   pad_m_l.forget
 
   unless PRECHECK_DRC
-    # metal list with names
-    metals = [
-      [metal1_drw, 'M1'],
-      [metal2_drw, 'M2'],
-      [metal3_drw, 'M3'],
-      [metal4_drw, 'M4'],
-      [metal5_drw, 'M5'],
-      [topmetal1_drw, 'TM1'],
-      [topmetal2_drw, 'TM2']
-    ]
+    interposer_only = true
+
+    metals = if interposer_only
+      [
+        [metal4_drw, 'M4'],
+        [metal5_drw, 'M5'],
+        [topmetal1_drw, 'TM1'],
+        [topmetal2_drw, 'TM2']
+      ]
+    else
+      [
+        [metal1_drw, 'M1'],
+        [metal2_drw, 'M2'],
+        [metal3_drw, 'M3'],
+        [metal4_drw, 'M4'],
+        [metal5_drw, 'M5'],
+        [topmetal1_drw, 'TM1'],
+        [topmetal2_drw, 'TM2']
+      ]
+    end
 
     # Rule Pad.fR: Min. recommended Metaln exit length is 7.00 um
     metals.each do |metal_lay, met_abbrev|

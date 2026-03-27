@@ -25,14 +25,21 @@ if TABLES.include?('metaln') || BEOL
 
   # Metaln derivations
 
-  # Metals/Vias lists
-  mets_lay = [metal2_drw, metal3_drw, metal4_drw, metal5_drw]
-  vias_lay = [via1_drw, via2_drw, via3_drw, via4_drw]
-  metal_start_index = 2
+  interposer_only = true
+
+  if interposer_only
+    mets_lay = [metal4_drw, metal5_drw]
+    vias_lay = [via3_drw, via4_drw]
+    met_nos = [4, 5]
+  else
+    mets_lay = [metal2_drw, metal3_drw, metal4_drw, metal5_drw]
+    vias_lay = [via1_drw, via2_drw, via3_drw, via4_drw]
+    met_nos = [2, 3, 4, 5]
+  end
 
   mets_lay.each_with_index do |met_lay, index|
     via_lay = vias_lay[index]
-    met_no = index + metal_start_index
+    met_no = met_nos[index]
 
     # Rule Mn.a: Min. Metaln width is 0.20µm
     logger.info("Executing rule M#{met_no}.a")

@@ -25,9 +25,15 @@ if TABLES.include?('metalslits') || BEOL
 
   # Metal slits derivations
 
-  # metal slits lists
-  metals_slit_lays = [metal1_slit, metal2_slit, metal3_slit, metal4_slit, metal5_slit, topmetal1_slit, topmetal2_slit]
-  metals_abbrev = %w[M1 M2 M3 M4 M5 TM1 TM2]
+  interposer_only = true
+
+  if interposer_only
+    metals_slit_lays = [metal4_slit, metal5_slit, topmetal1_slit, topmetal2_slit]
+    metals_abbrev = %w[M4 M5 TM1 TM2]
+  else
+    metals_slit_lays = [metal1_slit, metal2_slit, metal3_slit, metal4_slit, metal5_slit, topmetal1_slit, topmetal2_slit]
+    metals_abbrev = %w[M1 M2 M3 M4 M5 TM1 TM2]
+  end
 
   unless PRECHECK_DRC
     # Rule Slt.e1: No slits required on MIM

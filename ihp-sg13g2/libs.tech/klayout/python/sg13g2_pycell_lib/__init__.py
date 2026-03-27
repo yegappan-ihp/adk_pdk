@@ -74,7 +74,10 @@ moduleNames = [
         'SVaricap_code',
         'pnpMPA_code',
         'isolbox_code',
-        'schottky_code'
+        'schottky_code',
+        'LDMOS_INLD8_code',
+        'LDMOS_NLD21_code',
+        'LDMOS_PLD18_code'
 ]
 
 def getProcessNames():

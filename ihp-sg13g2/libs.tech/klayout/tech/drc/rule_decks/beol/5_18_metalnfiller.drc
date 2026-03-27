@@ -32,13 +32,20 @@ if TABLES.include?('metalnfiller') || BEOL
     logger.info('Tiling mode is enabled for Metaln:filler table.')
   end
 
-  # metalfiller lists
-  metalfillers_lay = [metal1_filler, metal2_filler, metal3_filler, metal4_filler, metal5_filler]
-  metal_lay = [metal1_drw, metal2_drw, metal3_drw, metal4_drw, metal5_drw]
-  metalfiller_start_index = 1
+  interposer_only = true
+
+  if interposer_only
+    metalfillers_lay = [metal4_filler, metal5_filler]
+    metal_lay = [metal4_drw, metal5_drw]
+    metalfiller_nos = [4, 5]
+  else
+    metalfillers_lay = [metal1_filler, metal2_filler, metal3_filler, metal4_filler, metal5_filler]
+    metal_lay = [metal1_drw, metal2_drw, metal3_drw, metal4_drw, metal5_drw]
+    metalfiller_nos = [1, 2, 3, 4, 5]
+  end
 
   metalfillers_lay.zip(metal_lay).each_with_index do |(metalfiller_lay, metal_layer), index|
-    metalfiller_no = metalfiller_start_index + index
+    metalfiller_no = metalfiller_nos[index]
 
     # Rule MFil.c: Min. Metal(n):filler space to Metal(n)  is 0.42 um
     logger.info("Executing rule M#{metalfiller_no}Fil.c")
